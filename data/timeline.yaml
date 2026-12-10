@@ -1,0 +1,47 @@
+# Career timeline rendered on /about via {{< timeline >}}.
+# Fields:
+#   when:    label shown on the axis (e.g. "2016", "2018 – 2021", "Now")
+#   type:    role | mentor | milestone   (used by the filter chips)
+#   title:   headline
+#   org:     optional company / place
+#   summary: one line, always visible
+#   details: optional markdown, shown after clicking the entry
+#   link:    optional URL (e.g. the mentor's Forgotten Heroes post)
+#   current: optional true, marks the entry as "now"
+
+- when: "TODO – 2018"
+  type: role
+  title: "Software engineer in international delivery hubs"
+  org: "TODO"
+  summary: "Building products for clients in the US, UK, Germany, Canada and more."
+  details: |
+    TODO: what I built, what I learned about how decisions get made far away
+    from the people who write the code.
+
+- when: "TODO"
+  type: mentor
+  title: "TODO: mentor name"
+  summary: "TODO: the one lesson that stuck."
+  link: "/series/forgotten-heroes/"
+
+- when: "2018"
+  type: milestone
+  title: "TODO: move to product development"
+  summary: "From being told what to do to owning the outcome."
+  link: "/blog/my-first-post/"
+
+- when: "TODO"
+  type: role
+  title: "TODO: role"
+  org: "TODO"
+  summary: "TODO"
+
+- when: "Now"
+  type: role
+  title: "Reliability Engineer"
+  org: "Optio"
+  summary: "Building the reliability function from zero."
+  details: |
+    Journey tiering, SLOs, load testing for peak windows, monthly reliability
+    reviews and load forecasts. Follow along in [Nines from Zero](/series/nines-from-zero/).
+  current: true

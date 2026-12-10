@@ -1,10 +1,14 @@
 ---
 title: About
-type: about
+hideMeta: true
+ShowToc: false
+ShowShareButtons: false
 ---
 
-This is the about page.
+TODO: two or three sentences about who you are and what you care about,
+e.g. "I'm an engineer who ended up caring more about how teams work than about
+which framework they use. Today I build the reliability function at Optio."
 
-Tutaj nowe posty:
-- ownership redefined (my view on becoming most valuable eng. asset). In progress, chce to trochę przejrzeć i poprzeć literaturą.
-- [self development] ambitious goals, celebrate failures - running example
+## Timeline
+
+{{< timeline >}}

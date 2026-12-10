@@ -1,0 +1,44 @@
+{{- $items := hugo.Data.timeline | default slice -}}
+{{- $labels := dict "role" "Roles" "mentor" "Mentors" "milestone" "Milestones" -}}
+<section class="tl" data-timeline>
+  <div class="tl__filters" role="group" aria-label="Filter timeline" hidden>
+    <button type="button" class="tl__chip is-active" data-filter="all" aria-pressed="true">All</button>
+    {{- range $key, $label := $labels }}
+    <button type="button" class="tl__chip" data-filter="{{ $key }}" aria-pressed="false">{{ $label }}</button>
+    {{- end }}
+  </div>
+  <ol class="tl__list">
+    {{- range $items }}
+    <li class="tl__item tl__item--{{ .type }}{{ if .current }} is-current{{ end }}" data-type="{{ .type }}">
+      <span class="tl__dot" aria-hidden="true"></span>
+      <span class="tl__when">{{ .when }}</span>
+      {{- if .details }}
+      <details class="tl__card">
+        <summary>
+          <span class="tl__type">{{ index $labels .type | default .type | strings.TrimSuffix "s" }}</span>
+          <span class="tl__title">{{ .title }}{{ with .org }} <span class="tl__org">· {{ . }}</span>{{ end }}</span>
+          <span class="tl__summary">{{ .summary | markdownify }}</span>
+        </summary>
+        <div class="tl__details">
+          {{ .details | markdownify }}
+          {{- with .link }}<p><a href="{{ . }}">Read more →</a></p>{{ end }}
+        </div>
+      </details>
+      {{- else }}
+      <div class="tl__card">
+        <span class="tl__type">{{ index $labels .type | default .type | strings.TrimSuffix "s" }}</span>
+        <span class="tl__title">{{ .title }}{{ with .org }} <span class="tl__org">· {{ . }}</span>{{ end }}</span>
+        <span class="tl__summary">{{ .summary | markdownify }}</span>
+        {{- with .link }}<a class="tl__more" href="{{ . }}">Read more →</a>{{ end }}
+      </div>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- if not (.Page.Store.Get "timelineJS") }}
+{{- .Page.Store.Set "timelineJS" true }}
+{{- with resources.Get "js/timeline.js" | js.Build (dict "minify" true) | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

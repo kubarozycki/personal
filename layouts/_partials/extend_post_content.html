@@ -1,0 +1,20 @@
+{{- /* Series box: rendered under posts that belong to a series */ -}}
+{{- with .GetTerms "series" }}
+{{- range . }}
+{{- $term := . }}
+{{- $posts := $term.Pages.ByDate }}
+<aside class="series-box" aria-label="Series">
+  <p class="series-box__label">Part of the series</p>
+  <a class="series-box__title" href="{{ $term.RelPermalink }}">
+    {{- with $term.Params.titleHtml }}{{ . | safeHTML }}{{ else }}{{ $term.Title }}{{ end -}}
+  </a>
+  <ol class="series-box__list">
+    {{- range $posts }}
+    <li{{ if eq .RelPermalink $.RelPermalink }} class="is-current" aria-current="page"{{ end }}>
+      {{- if eq .RelPermalink $.RelPermalink }}{{ .Title }}{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end -}}
+    </li>
+    {{- end }}
+  </ol>
+</aside>
+{{- end }}
+{{- end }}

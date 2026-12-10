@@ -1,11 +1,10 @@
 ---
 title: "Ownership redefined"
 date: 2025-04-19
-draft: false
+draft: true
 description: "My evolution from being told what to do"
 tags: ["product-development", "engineering"]
-cascade:
-  type: blog
+series: ["Blitz and Pieces"]
 ---
 
 I write this post share my journey, promote cooperative product developemt model and exptreme ownership/responsibilities distribution
