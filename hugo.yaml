@@ -70,3 +70,8 @@ params:
   ShowToc: true
   TocOpen: false
   ShowRssButtonInSectionTermList: true
+
+# Hide every page from search engines (PaperMod renders noindex, nofollow)
+cascade:
+  - params:
+      robotsNoIndex: true
